@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* Google Fonts - Oswald & Poppins */
+* {
+  font-family: 'Poppins', sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Oswald', sans-serif;
+}
+
+.font-oswald {
+  font-family: 'Oswald', sans-serif;
+}
+
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+}
+
+/* shadcn/ui Animations */
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInFromRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOut {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Marquee Animation for Moving Text */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 20s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+
+/* Orange & Yellow Theme CSS Variables */
+:root {
+  /* Orange Theme - Primary */
+  --color-primary-50: #fff7ed;
+  --color-primary-100: #ffedd5;
+  --color-primary-200: #fed7aa;
+  --color-primary-300: #fdba74;
+  --color-primary-400: #fb923c;
+  --color-primary-500: #f97316;
+  --color-primary-600: #ea580c;
+  --color-primary-700: #c2410c;
+  --color-primary-800: #9a3412;
+  --color-primary-900: #7c2d12;
+  
+  /* Yellow Theme - Secondary/Accent */
+  --color-accent-50: #fefce8;
+  --color-accent-100: #fef9c3;
+  --color-accent-200: #fef08a;
+  --color-accent-300: #fde047;
+  --color-accent-400: #facc15;
+  --color-accent-500: #eab308;
+  --color-accent-600: #ca8a04;
+  --color-accent-700: #a16207;
+  --color-accent-800: #854d0e;
+  --color-accent-900: #713f12;
+}
+
+/* Apply CSS variables to Tailwind's primary color */
+@theme inline {
+  --color-primary-50: var(--color-primary-50);
+  --color-primary-100: var(--color-primary-100);
+  --color-primary-200: var(--color-primary-200);
+  --color-primary-300: var(--color-primary-300);
+  --color-primary-400: var(--color-primary-400);
+  --color-primary-500: var(--color-primary-500);
+  --color-primary-600: var(--color-primary-600);
+  --color-primary-700: var(--color-primary-700);
+  --color-primary-800: var(--color-primary-800);
+  --color-primary-900: var(--color-primary-900);
+}
+
+/* Cricket Ball Bounce Animation */
+@keyframes ball-bounce {
+  0%, 100% {
+    transform: translateY(0) scale(1.1, 0.9);
+    animation-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+  10% {
+    transform: translateY(0) scale(1, 1);
+  }
+  50% {
+    transform: translateY(-400px) scale(0.95, 1.05);
+    animation-timing-function: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+  }
+  90% {
+    transform: translateY(0) scale(1.1, 0.9);
+  }
+}
+
+@keyframes ball-move-horizontal {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(100px);
+  }
+}
+
+@keyframes motion-blur {
+  0%, 100% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+  10%, 90% {
+    opacity: 0.6;
+    transform: scaleY(3);
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes shadow-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(0.6);
+    opacity: 0.1;
+  }
+}
+
+.bouncing-ball {
+  animation: ball-bounce 1.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+.ball-motion-blur {
+  animation: motion-blur 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.ball-shadow {
+  animation: shadow-pulse 1.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Stadium Background Pattern */
+.stadium-grass {
+  background: repeating-linear-gradient(
+    90deg,
+    #2d5016 0px,
+    #2d5016 40px,
+    #3a6b1e 40px,
+    #3a6b1e 80px
+  );
+  position: relative;
+}
+
+.stadium-grass::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+  pointer-events: none;
+}
+
+/* Diagonal White Shape */
+.diagonal-white {
+  clip-path: polygon(0 0, 100% 0, 100% 85%, 0 100%);
+}
+

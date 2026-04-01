@@ -1,0 +1,21 @@
+===============================================
+HOW TO ADD YOUR LOGO
+===============================================
+
+1. Place your logo image file in this folder:
+   D:\NB_shop\frontend\public\assets\logo\
+
+2. Rename your logo file to: logo.png
+   (or change the filename in MainHeader.jsx if you use a different name)
+
+3. Recommended logo specifications:
+   - Format: PNG (with transparent background) or JPG
+   - Size: 200-300px width, 60-80px height
+   - File size: Under 100KB for fast loading
+
+4. The logo will automatically appear in the header.
+   If the image doesn't load, it will fall back to the text "emarket" logo.
+
+5. To update, simply replace the logo.png file with your own image.
+
+Note: You may need to refresh the browser (Ctrl+F5) to see changes.
